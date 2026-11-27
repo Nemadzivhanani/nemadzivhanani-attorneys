@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "Director-led attorneys and deceased-estate specialists with offices in Johannesburg CBD, Roodepoort and Springs. Litigation, corporate, family and property law.",
   icons: { icon: "/images/logo-emblem.png" },
   // Preview build: keep search engines out until the firm approves the switch.
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

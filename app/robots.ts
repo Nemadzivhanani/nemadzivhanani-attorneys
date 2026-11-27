@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
+import { firm } from "@/lib/site";
 
-// Preview build: blocks all crawlers. Switch to allow: "/" when the new site goes live.
+// Live site: search engines welcome, private review pages kept out.
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/reviews-admin", "/review"] },
+    sitemap: `${firm.siteUrl}/sitemap.xml`,
+  };
 }
