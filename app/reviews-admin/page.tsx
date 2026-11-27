@@ -5,9 +5,9 @@ import { isSignedIn, signIn, signOut } from "./actions";
 
 export const metadata: Metadata = { title: "Client reviews (private)", robots: { index: false, follow: false } };
 
-export default async function ReviewsAdmin({ searchParams }: { searchParams: Promise<{ wrong?: string }> }) {
+export default async function ReviewsAdmin({ searchParams }: { searchParams: Promise<{ wrong?: string; locked?: string }> }) {
   if (!(await isSignedIn())) {
-    const { wrong } = await searchParams;
+    const { wrong, locked } = await searchParams;
     return (
       <section className="sec">
         <div className="wrap" style={{ maxWidth: 480 }}>
@@ -19,6 +19,7 @@ export default async function ReviewsAdmin({ searchParams }: { searchParams: Pro
               <input name="password" type="password" required autoComplete="current-password" />
             </label>
             {wrong && <p className="form-note" role="alert" style={{ color: "#a12a2a" }}>Wrong password.</p>}
+            {locked && <p className="form-note" role="alert" style={{ color: "#a12a2a" }}>Too many wrong tries. Please wait 15 minutes.</p>}
             <button className="btn btn-solid" type="submit">Sign in <span className="arrow" aria-hidden="true">→</span></button>
           </form>
         </div>
